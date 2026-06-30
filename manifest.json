@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Sales Nav to Twenty CRM",
+  "version": "1.0.0",
+  "description": "Extracts leads from LinkedIn Sales Navigator and saves them to Twenty CRM.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/sales/lead/*",
+    "https://*.twenty.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Configure Twenty CRM"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/sales/lead/*"],
+      "css": ["styles.css"],
+      "js": [
+        "utils/waitForElement.js",
+        "utils/parser.js",
+        "content.js"
+      ]
+    }
+  ]
+}
